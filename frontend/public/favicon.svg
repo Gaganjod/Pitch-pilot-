@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pp-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="55%" stop-color="#6D28D9" />
+      <stop offset="100%" stop-color="#4338CA" />
+    </linearGradient>
+    <linearGradient id="pp-plane" x1="16" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DDD6FE" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#pp-bg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" />
+  <path d="M47.5 17.5L15.5 30.8C14.3 31.3 14.4 33 15.6 33.4L26.2 37L38.4 25.4C39 24.8 39.9 25.6 39.3 26.3L29.1 39.2V47.1C29.1 48.4 30.8 48.9 31.5 47.8L35.7 41.4L43.1 44.3C44.2 44.7 45.4 44 45.6 42.8L49.4 19.3C49.6 18 48.5 17.1 47.5 17.5Z" fill="url(#pp-plane)" />
+  <circle cx="48" cy="18" r="2.2" fill="#A7F3D0" />
+</svg>

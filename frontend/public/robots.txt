@@ -1,0 +1,22 @@
+# Robots.txt
+# Allows indexing of public static pages, disallows private workspace paths
+
+User-agent: *
+Allow: /
+Allow: /privacy
+Allow: /terms
+Allow: /support
+
+Disallow: /admin-portal
+Disallow: /dashboard
+Disallow: /compose
+Disallow: /campaigns
+Disallow: /outbox
+Disallow: /resumes
+Disallow: /history
+Disallow: /logs
+Disallow: /settings
+Disallow: /subscription
+
+# Update with your production domain before deploying:
+# Sitemap: https://yourdomain.com/sitemap.xml

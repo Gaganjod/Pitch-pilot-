@@ -1,0 +1,49 @@
+name: Deploy Backend
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/**"
+      - ".github/workflows/deploy-backend.yml"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+
+            APP_DIR="${{ secrets.VPS_APP_DIR }}"
+            PM2_NAME="${{ secrets.PM2_APP_NAME }}"
+
+            if [ -z "$APP_DIR" ]; then
+              echo "VPS_APP_DIR secret is not set. Skipping deployment."
+              exit 1
+            fi
+            if [ -z "$PM2_NAME" ]; then
+              PM2_NAME="outreach-backend"
+            fi
+
+            echo "Starting backend deployment..."
+
+            cd "$APP_DIR"
+            git fetch origin main
+            git reset --hard origin/main
+
+            cd backend
+            npm install
+            npx prisma generate
+            npm run build
+            pm2 restart "$PM2_NAME" --update-env
+            pm2 save
+
+            echo "Deployment completed successfully!"
